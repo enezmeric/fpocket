@@ -1158,7 +1158,7 @@ s_pdb *rpdb_open(char *fpath, const char *ligan, const int keep_lig, int model_n
                                 natoms++;
                                 nhetatm++;
                             }
-                            else if (!is_ligand(par->chain_as_ligand, chainbuf,par->n_chains_as_ligand))
+                            else if (!is_ligand(par->chain_as_ligand, chainbuf,par->n_chains_as_ligand) && !is_explicit_ligand_residue(par, chainbuf, resnbuf, resb))
                             {
                                 for (i = 0; i < ST_nb_keep_hetatm; i++)
                                 {
@@ -1571,7 +1571,7 @@ void rpdb_read(s_pdb *pdb, const char *ligan, const int keep_lig, int model_numb
                                 ihetatm++;
                                 iatoms++;
                             }
-                            else if (!is_ligand(params->chain_as_ligand, chainbuf,params->n_chains_as_ligand))
+                            else if (!is_ligand(params->chain_as_ligand, chainbuf,params->n_chains_as_ligand) && !is_explicit_ligand_residue(params, chainbuf, resnbuf, resb))
                             {
 
                                 for (i = 0; i < ST_nb_keep_hetatm; i++)
@@ -1811,6 +1811,14 @@ int chains_to_delete(char *chains_selected[20], char *current_line_chain, int is
 }
 
 
+
+/* True for the residue given with -r (resnumber:resname:chain). */
+int is_explicit_ligand_residue(const s_fparams *par, const char *chain, int resnumber, const char *resname)
+{
+    return par->xlig_resnumber > -1 && par->xlig_chain_code != NULL && par->xlig_resname != NULL
+        && strcmp(chain, par->xlig_chain_code) == 0 && resnumber == par->xlig_resnumber
+        && strncmp(resname, par->xlig_resname, 3) == 0;
+}
 
 int is_ligand(char *chains_selected[20], char *current_line_chain, unsigned short n_chains_as_ligand)
 {

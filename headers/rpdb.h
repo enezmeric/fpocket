@@ -173,4 +173,5 @@ void fill_coord_grid(s_pdb *pdb);
 short get_mm_type_from_element(char *symbol);
 int chains_to_delete(char *chains_selected[20], char *current_line_chain, int is_chain_kept,unsigned short n_chains_to_delete);
 int is_ligand(char *chains_selected[20], char *current_line_chain, unsigned short n_chains_as_ligand);
+int is_explicit_ligand_residue(const s_fparams *par, const char *chain, int resnumber, const char *resname);
 #endif

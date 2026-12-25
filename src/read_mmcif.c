@@ -351,7 +351,7 @@ s_pdb *open_mmcif(char *fpath, const char *ligan, const int keep_lig, int model_
                             natoms++;
                             nhetatm++;
                         }
-                        else if (!is_ligand(par->chain_as_ligand, at_in[i].chain_auth,par->n_chains_as_ligand))
+                        else if (!is_ligand(par->chain_as_ligand, at_in[i].chain_auth,par->n_chains_as_ligand) && !is_explicit_ligand_residue(par, at_in[i].chain_auth, at_in[i].resid_auth, at_in[i].resname))
                         {
                             for (j = 0; j < ST_nb_keep_hetatm; j++)
                             {
@@ -778,7 +778,7 @@ void read_mmcif(s_pdb *pdb, const char *ligan, const int keep_lig, int model_num
                             ihetatm++;
                             iatoms++;
                         }
-                        else if (!is_ligand(params->chain_as_ligand, at_in[i].chain_auth,params->n_chains_as_ligand))
+                        else if (!is_ligand(params->chain_as_ligand, at_in[i].chain_auth,params->n_chains_as_ligand) && !is_explicit_ligand_residue(params, at_in[i].chain_auth, at_in[i].resid_auth, at_in[i].resname))
                         {
 
                             for (j = 0; j < ST_nb_keep_hetatm; j++)
